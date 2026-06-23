@@ -1,4 +1,4 @@
-# KaguFit AI
+# Harmonia AI
 
 Japanese mock-first web MVP for AI-assisted home interior design.
 

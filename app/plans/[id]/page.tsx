@@ -6,7 +6,7 @@ import { useEffect, useMemo, useState } from "react";
 import { useParams } from "next/navigation";
 import { FurnitureCard } from "@/components/furniture-card";
 import { ActionButton, AppShell, ButtonLink, EmptyState, PageSection, StatusPill } from "@/components/ui";
-import { budgetLabels, categoryLabels, goalLabels, styleLabels } from "@/lib/catalog";
+import { budgetLabels, goalLabels, styleLabels } from "@/lib/catalog";
 import { yen } from "@/lib/format";
 import { generatePlans, regeneratePlan, replaceRecommendedItem, toggleLock } from "@/lib/recommendation";
 import { readDraft, readPlan, readPlans, savePlan, updatePlan, writePlans } from "@/lib/storage";
@@ -83,8 +83,7 @@ export default function PlanDetailPage() {
               </div>
               <h1 className="mt-5 text-4xl font-semibold text-ink">{yen(plan.totalPrice)}</h1>
               <p className="mt-4 text-sm leading-7 text-neutral-600">{plan.reason}</p>
-              <div className="mt-6 grid gap-3 sm:grid-cols-3">
-                <Metric label="既存家具" value={`${plan.preservedCategories.length}点`} />
+              <div className="mt-6 grid gap-3 sm:grid-cols-2">
                 <Metric label="AIおすすめ" value={`${plan.recommendedItems.length}点`} />
                 <Metric label="固定中" value={`${lockedCount}点`} />
               </div>
@@ -106,25 +105,11 @@ export default function PlanDetailPage() {
             </div>
           </div>
           <aside className="space-y-5">
-            <section className="rounded-[28px] border border-line bg-white p-6">
-              <h2 className="text-xl font-semibold text-ink">被保留的现有家具</h2>
-              <div className="mt-4 flex flex-wrap gap-2">
-                {plan.preservedCategories.length ? (
-                  plan.preservedCategories.map((category) => (
-                    <StatusPill key={category} tone="green">
-                      既存家具: {categoryLabels[category]}
-                    </StatusPill>
-                  ))
-                ) : (
-                  <p className="text-sm text-neutral-500">既存家具の固定はありません。</p>
-                )}
-              </div>
-            </section>
             <section>
               <div className="mb-4 flex items-end justify-between gap-4">
                 <div>
-                  <h2 className="text-xl font-semibold text-ink">SKU 清单</h2>
-                  <p className="mt-1 text-sm text-neutral-500">固定したSKUは再提案でも保持されます。</p>
+                  <h2 className="text-xl font-semibold text-ink">提案アイテム</h2>
+                  <p className="mt-1 text-sm text-neutral-500">固定したアイテムは再提案でも保持されます。</p>
                 </div>
               </div>
               <div className="space-y-4">

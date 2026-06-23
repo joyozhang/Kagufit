@@ -1,0 +1,548 @@
+{
+  "template_id": "hotel_relax_curved_sofa_001",
+  "style": "ホテルライク",
+  "priority": "くつろげる空間にしたい",
+  "original_width": 1086,
+  "original_height": 1448,
+  "image_url": "/templates/hotel_relax_curved_sofa_001.png",
+  "furniture": [
+    {
+      "id": "sofa_01",
+      "name_ja": "ソファ",
+      "name_zh": "沙发",
+      "category": "sofa",
+      "area_type": "polygon",
+      "points": [
+        [
+          259,
+          750
+        ],
+        [
+          384,
+          693
+        ],
+        [
+          579,
+          695
+        ],
+        [
+          690,
+          764
+        ],
+        [
+          820,
+          890
+        ],
+        [
+          806,
+          1052
+        ],
+        [
+          627,
+          1068
+        ],
+        [
+          469,
+          1008
+        ],
+        [
+          305,
+          963
+        ],
+        [
+          238,
+          879
+        ]
+      ],
+      "description_ja": "丸みのあるホテルライクなカーブソファ",
+      "actions": [
+        "keep",
+        "replace_similar",
+        "replace_other"
+      ]
+    },
+    {
+      "id": "rug_01",
+      "name_ja": "ラグ",
+      "name_zh": "地毯",
+      "category": "rug",
+      "area_type": "polygon",
+      "points": [
+        [
+          120,
+          822
+        ],
+        [
+          357,
+          721
+        ],
+        [
+          694,
+          727
+        ],
+        [
+          900,
+          903
+        ],
+        [
+          895,
+          1258
+        ],
+        [
+          572,
+          1378
+        ],
+        [
+          211,
+          1300
+        ],
+        [
+          80,
+          1062
+        ]
+      ],
+      "description_ja": "円形のやわらかいラグ",
+      "actions": [
+        "keep",
+        "replace_similar",
+        "replace_other"
+      ]
+    },
+    {
+      "id": "coffee_table_01",
+      "name_ja": "ローテーブル",
+      "name_zh": "茶几",
+      "category": "coffee_table",
+      "area_type": "polygon",
+      "points": [
+        [
+          323,
+          915
+        ],
+        [
+          430,
+          884
+        ],
+        [
+          506,
+          919
+        ],
+        [
+          508,
+          1035
+        ],
+        [
+          414,
+          1070
+        ],
+        [
+          324,
+          1022
+        ]
+      ],
+      "description_ja": "丸型の木製ローテーブル",
+      "actions": [
+        "keep",
+        "replace_similar",
+        "replace_other"
+      ]
+    },
+    {
+      "id": "side_table_01",
+      "name_ja": "サイドテーブル",
+      "name_zh": "边几",
+      "category": "side_table",
+      "area_type": "polygon",
+      "points": [
+        [
+          458,
+          957
+        ],
+        [
+          553,
+          931
+        ],
+        [
+          612,
+          976
+        ],
+        [
+          600,
+          1084
+        ],
+        [
+          502,
+          1114
+        ],
+        [
+          444,
+          1055
+        ]
+      ],
+      "description_ja": "小さめの丸型サイドテーブル",
+      "actions": [
+        "keep",
+        "replace_similar",
+        "replace_other"
+      ]
+    },
+    {
+      "id": "dining_table_01",
+      "name_ja": "ダイニングテーブル",
+      "name_zh": "餐桌",
+      "category": "dining_table",
+      "area_type": "polygon",
+      "points": [
+        [
+          324,
+          577
+        ],
+        [
+          492,
+          545
+        ],
+        [
+          611,
+          572
+        ],
+        [
+          603,
+          644
+        ],
+        [
+          461,
+          671
+        ],
+        [
+          315,
+          638
+        ]
+      ],
+      "description_ja": "丸型のダイニングテーブル",
+      "actions": [
+        "keep",
+        "replace_similar",
+        "replace_other"
+      ]
+    },
+    {
+      "id": "dining_chair_01",
+      "name_ja": "ダイニングチェア",
+      "name_zh": "餐椅",
+      "category": "dining_chair",
+      "area_type": "polygon",
+      "points": [
+        [
+          250,
+          557
+        ],
+        [
+          325,
+          551
+        ],
+        [
+          351,
+          665
+        ],
+        [
+          279,
+          688
+        ],
+        [
+          227,
+          632
+        ]
+      ],
+      "description_ja": "布張りのダイニングチェア",
+      "actions": [
+        "keep",
+        "replace_similar",
+        "replace_other"
+      ]
+    },
+    {
+      "id": "dining_chair_02",
+      "name_ja": "ダイニングチェア",
+      "name_zh": "餐椅",
+      "category": "dining_chair",
+      "area_type": "polygon",
+      "points": [
+        [
+          560,
+          548
+        ],
+        [
+          633,
+          560
+        ],
+        [
+          651,
+          656
+        ],
+        [
+          579,
+          681
+        ],
+        [
+          539,
+          625
+        ]
+      ],
+      "description_ja": "丸みのあるダイニングチェア",
+      "actions": [
+        "keep",
+        "replace_similar",
+        "replace_other"
+      ]
+    },
+    {
+      "id": "pendant_light_01",
+      "name_ja": "ペンダントライト",
+      "name_zh": "吊灯",
+      "category": "lighting",
+      "area_type": "polygon",
+      "points": [
+        [
+          472,
+          344
+        ],
+        [
+          535,
+          338
+        ],
+        [
+          581,
+          371
+        ],
+        [
+          572,
+          418
+        ],
+        [
+          518,
+          441
+        ],
+        [
+          461,
+          418
+        ],
+        [
+          448,
+          375
+        ]
+      ],
+      "description_ja": "丸みのあるホテルライクなペンダントライト",
+      "actions": [
+        "keep",
+        "replace_similar",
+        "replace_other"
+      ]
+    },
+    {
+      "id": "sideboard_01",
+      "name_ja": "サイドボード",
+      "name_zh": "边柜",
+      "category": "sideboard",
+      "area_type": "polygon",
+      "points": [
+        [
+          730,
+          624
+        ],
+        [
+          1030,
+          585
+        ],
+        [
+          1034,
+          723
+        ],
+        [
+          728,
+          766
+        ]
+      ],
+      "description_ja": "木目調のロータイプサイドボード",
+      "actions": [
+        "keep",
+        "replace_similar",
+        "replace_other"
+      ]
+    },
+    {
+      "id": "table_lamp_01",
+      "name_ja": "テーブルランプ",
+      "name_zh": "台灯",
+      "category": "lighting",
+      "area_type": "polygon",
+      "points": [
+        [
+          949,
+          513
+        ],
+        [
+          1008,
+          515
+        ],
+        [
+          1039,
+          564
+        ],
+        [
+          1027,
+          620
+        ],
+        [
+          961,
+          624
+        ],
+        [
+          928,
+          574
+        ]
+      ],
+      "description_ja": "やわらかい光のテーブルランプ",
+      "actions": [
+        "keep",
+        "replace_similar",
+        "replace_other"
+      ]
+    },
+    {
+      "id": "wall_art_01",
+      "name_ja": "アートパネル",
+      "name_zh": "装饰画",
+      "category": "wall_art",
+      "area_type": "polygon",
+      "points": [
+        [
+          825,
+          419
+        ],
+        [
+          1010,
+          366
+        ],
+        [
+          1020,
+          566
+        ],
+        [
+          825,
+          606
+        ]
+      ],
+      "description_ja": "淡い色味のアートパネル",
+      "actions": [
+        "keep",
+        "replace_similar",
+        "replace_other"
+      ]
+    },
+    {
+      "id": "plant_01",
+      "name_ja": "観葉植物",
+      "name_zh": "绿植",
+      "category": "plant",
+      "area_type": "polygon",
+      "points": [
+        [
+          30,
+          249
+        ],
+        [
+          155,
+          229
+        ],
+        [
+          214,
+          466
+        ],
+        [
+          147,
+          647
+        ],
+        [
+          44,
+          638
+        ],
+        [
+          18,
+          430
+        ]
+      ],
+      "description_ja": "大きめの観葉植物",
+      "actions": [
+        "keep",
+        "replace_similar",
+        "replace_other"
+      ]
+    },
+    {
+      "id": "plant_02",
+      "name_ja": "観葉植物",
+      "name_zh": "绿植",
+      "category": "plant",
+      "area_type": "polygon",
+      "points": [
+        [
+          661,
+          661
+        ],
+        [
+          762,
+          661
+        ],
+        [
+          800,
+          778
+        ],
+        [
+          720,
+          831
+        ],
+        [
+          645,
+          769
+        ]
+      ],
+      "description_ja": "サイドボード上のフラワーベース",
+      "actions": [
+        "keep",
+        "replace_similar",
+        "replace_other"
+      ]
+    },
+    {
+      "id": "curtain_01",
+      "name_ja": "カーテン",
+      "name_zh": "窗帘",
+      "category": "curtain",
+      "area_type": "polygon",
+      "points": [
+        [
+          13,
+          277
+        ],
+        [
+          275,
+          272
+        ],
+        [
+          276,
+          694
+        ],
+        [
+          12,
+          692
+        ]
+      ],
+      "description_ja": "窓まわりのシアーカーテンとドレープカーテン",
+      "actions": [
+        "keep",
+        "replace_similar",
+        "replace_other"
+      ]
+    }
+  ]
+}

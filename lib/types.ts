@@ -33,6 +33,7 @@ export type DraftState = {
   style?: StyleKey;
   budget?: BudgetKey;
   goal?: GoalKey;
+  templateId?: string;
 };
 
 export type RecommendedItem = {
@@ -55,6 +56,7 @@ export type CoordinationPlan = {
   style: StyleKey;
   budget: BudgetKey;
   goal: GoalKey;
+  templateId?: string;
   reason: string;
   updatedAt: string;
 };

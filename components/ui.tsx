@@ -1,21 +1,19 @@
 import Link from "next/link";
-import { ArrowRight } from "lucide-react";
+import { ArrowRight, Bookmark } from "lucide-react";
 import { clsx } from "clsx";
-import { ReactNode } from "react";
+import { ButtonHTMLAttributes, ReactNode } from "react";
 
 export function AppShell({ children }: { children: ReactNode }) {
   return (
     <div className="min-h-screen">
       <header className="mx-auto flex w-full max-w-7xl items-center justify-between px-5 py-5 sm:px-8">
         <Link href="/" className="text-lg font-semibold tracking-[0.08em] text-ink">
-          KaguFit AI
+          Harmonia AI
         </Link>
         <nav className="flex items-center gap-2 text-sm text-neutral-600">
-          <Link className="rounded-full px-4 py-2 hover:bg-white" href="/saved">
+          <Link className="inline-flex items-center gap-2 rounded-full px-4 py-2 hover:bg-white" href="/saved">
+            <Bookmark size={15} />
             保存済み
-          </Link>
-          <Link className="rounded-full bg-ink px-4 py-2 text-white hover:bg-neutral-700" href="/upload">
-            写真をアップロード
           </Link>
         </nav>
       </header>
@@ -59,18 +57,20 @@ export function ActionButton({
   variant = "primary",
   disabled,
   type = "button",
+  ...buttonProps
 }: {
   children: ReactNode;
   onClick?: () => void;
   variant?: "primary" | "secondary" | "ghost";
   disabled?: boolean;
   type?: "button" | "submit";
-}) {
+} & Omit<ButtonHTMLAttributes<HTMLButtonElement>, "className">) {
   return (
     <button
       type={type}
       onClick={onClick}
       disabled={disabled}
+      {...buttonProps}
       className={clsx(
         "focus-ring inline-flex min-h-11 items-center justify-center gap-2 rounded-full px-5 text-sm font-semibold transition disabled:cursor-not-allowed disabled:opacity-45",
         variant === "primary" && "bg-ink text-white hover:bg-neutral-700",

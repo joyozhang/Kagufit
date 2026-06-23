@@ -2,8 +2,8 @@ import type { Metadata } from "next";
 import "./globals.css";
 
 export const metadata: Metadata = {
-  title: "KaguFit AI",
-  description: "AI furniture coordination MVP for real living rooms.",
+  title: "Harmonia AI",
+  description: "AI interior design and lifestyle coordination for everyday rooms.",
 };
 
 export default function RootLayout({

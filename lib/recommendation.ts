@@ -1,4 +1,5 @@
 import { budgets, categoryLabels, furnitureSkus, styleLabels, variantLabels } from "./catalog";
+import { getStyleTemplate } from "./templates";
 import {
   BudgetKey,
   CoordinationPlan,
@@ -37,6 +38,7 @@ export function generatePlans(draft: DraftState): CoordinationPlan[] {
   const goal = draft.goal ?? "relax";
   const originalPhoto =
     draft.uploadedPhoto && draft.uploadedPhoto.length < 300000 ? draft.uploadedPhoto : undefined;
+  const selectedTemplate = getStyleTemplate(draft.templateId);
 
   return (["saving", "balanced", "premium"] as PlanVariant[]).map((variant) => {
     const items = recommendItems({
@@ -54,13 +56,14 @@ export function generatePlans(draft: DraftState): CoordinationPlan[] {
       title: variantLabels[variant],
       subtitle: subtitleFor(variant, budget),
       originalPhoto,
-      generatedImage: generateRoomImage({ variant, style }),
+      generatedImage: selectedTemplate?.imageUrl ?? generateRoomImage({ variant, style }),
       preservedCategories: draft.preservedCategories,
       recommendedItems: items,
       totalPrice,
       style,
       budget,
       goal,
+      templateId: selectedTemplate?.id,
       reason: buildReason(variant, style, draft.preservedCategories, items),
       updatedAt: new Date().toISOString(),
     };
@@ -207,25 +210,22 @@ function total(items: RecommendedItem[]) {
 
 function subtitleFor(variant: PlanVariant, budget: BudgetKey) {
   const copy: Record<PlanVariant, string> = {
-    saving: "既存家具を活かしながら、必要な部分だけ整える提案です。",
-    balanced: "価格と質感のバランスを取り、部屋全体の統一感を高めます。",
-    premium: "素材感と余白を重視し、ホテルライクな印象を作ります。",
+    saving: "今の部屋の良さを残しながら、空気感を軽やかに整える提案です。",
+    balanced: "過ごしやすさと見た目のまとまりを両立し、部屋全体の統一感を高めます。",
+    premium: "素材感と余白を重視し、静かで上質な印象を作ります。",
   };
-  return `${copy[variant]} 目安予算: ${budget}`;
+  return copy[variant];
 }
 
 function buildReason(
   variant: PlanVariant,
   style: CoordinationPlan["style"],
-  preservedCategories: FurnitureCategory[],
+  _preservedCategories: FurnitureCategory[],
   items: RecommendedItem[],
 ) {
-  const preservedText = preservedCategories.length
-    ? `${preservedCategories.map((category) => categoryLabels[category]).join("・")}はそのまま活かします。`
-    : "既存家具の制約が少ないため、全体のトーンを揃えやすい構成です。";
   const main = items
     .slice(0, 3)
     .map((item) => categoryLabels[item.sku.category])
     .join("・");
-  return `${styleLabels[style]}の雰囲気に合わせて、${main}を中心に選定しました。${preservedText} ${variantLabels[variant]}として価格帯と質感のバランスを調整しています。`;
+  return `${styleLabels[style]}の雰囲気に合わせて、${main}を中心に空間の重心と素材感を整えました。${variantLabels[variant]}として、暮らしやすさと見た目の落ち着きを両立する構成です。`;
 }

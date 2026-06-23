@@ -5,12 +5,18 @@ import { useEffect, useState } from "react";
 import { useRouter } from "next/navigation";
 import { AppShell, PageSection } from "@/components/ui";
 import { generatePlans } from "@/lib/recommendation";
-import { compactDraftPhoto, readDraft, writePlans } from "@/lib/storage";
+import {
+  addGeneratedResult,
+  compactDraftPhoto,
+  readResultState,
+  regeneratedResultImageUrl,
+  writePlans,
+} from "@/lib/storage";
 
 const steps = [
   "お部屋の雰囲気を分析しています",
-  "残したい家具を確認しています",
-  "家具をマッチングしています",
+  "選んだスタイルを読み込んでいます",
+  "空間のバランスを整えています",
   "コーディネート案を作成しています",
 ];
 
@@ -26,6 +32,10 @@ export default function GeneratingPage() {
       try {
         const draft = compactDraftPhoto();
         writePlans(generatePlans(draft));
+        const resultState = readResultState();
+        if (resultState.pendingRegeneration) {
+          addGeneratedResult(regeneratedResultImageUrl);
+        }
       } catch {
         writePlans(generatePlans(compactDraftPhoto()));
       } finally {

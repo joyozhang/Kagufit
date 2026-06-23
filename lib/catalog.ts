@@ -13,10 +13,10 @@ export const categoryLabels: Record<FurnitureCategory, string> = {
 
 export const styleLabels: Record<StyleKey, string> = {
   natural: "ナチュラル",
-  modern: "モダン",
-  japandi: "ジャパンディ",
+  nordic: "北欧ナチュラル",
+  modern: "シンプルモダン",
+  japandi: "和モダン",
   hotel: "ホテルライク",
-  nordic: "北欧",
 };
 
 export const budgetLabels: Record<BudgetKey, string> = {
@@ -27,16 +27,16 @@ export const budgetLabels: Record<BudgetKey, string> = {
 };
 
 export const goalLabels: Record<GoalKey, string> = {
-  relax: "くつろぎ重視",
-  family: "家族で使いやすく",
-  work: "在宅ワークも快適に",
-  premium: "上質感を出したい",
+  relax: "くつろげる空間にしたい",
+  family: "広く見せたい",
+  work: "すっきり見せたい",
+  premium: "おしゃれに見せたい",
 };
 
 export const variantLabels: Record<PlanVariant, string> = {
-  saving: "省钱版",
-  balanced: "平衡版",
-  premium: "高级感版",
+  saving: "Light Refresh",
+  balanced: "Balanced Mood",
+  premium: "Premium Calm",
 };
 
 export const preserveOptions: FurnitureCategory[] = [
@@ -62,7 +62,7 @@ export const furnitureSkus: FurnitureSku[] = [
   {
     id: "sf-lino-01",
     name: "Lino 2.5P ソファ",
-    brand: "KaguFit Select",
+    brand: "Harmonia Select",
     category: "sofa",
     price: 68000,
     styles: ["natural", "nordic"],
@@ -101,7 +101,7 @@ export const furnitureSkus: FurnitureSku[] = [
   {
     id: "ct-oak-01",
     name: "Oak Round Table",
-    brand: "KaguFit Select",
+    brand: "Harmonia Select",
     category: "coffee_table",
     price: 28000,
     styles: ["natural", "nordic", "japandi"],
@@ -140,7 +140,7 @@ export const furnitureSkus: FurnitureSku[] = [
   {
     id: "rg-soft-01",
     name: "Soft Weave Rug",
-    brand: "KaguFit Select",
+    brand: "Harmonia Select",
     category: "rug",
     price: 18000,
     styles: ["natural", "nordic"],
@@ -179,7 +179,7 @@ export const furnitureSkus: FurnitureSku[] = [
   {
     id: "lp-paper-01",
     name: "Paper Shade Floor Lamp",
-    brand: "KaguFit Select",
+    brand: "Harmonia Select",
     category: "lamp",
     price: 22000,
     styles: ["japandi", "natural", "nordic"],
@@ -205,7 +205,7 @@ export const furnitureSkus: FurnitureSku[] = [
   {
     id: "tv-low-01",
     name: "Low Line TV Board",
-    brand: "KaguFit Select",
+    brand: "Harmonia Select",
     category: "tv_stand",
     price: 42000,
     styles: ["natural", "nordic", "japandi"],
@@ -231,7 +231,7 @@ export const furnitureSkus: FurnitureSku[] = [
   {
     id: "st-open-01",
     name: "Open Shelf 120",
-    brand: "KaguFit Select",
+    brand: "Harmonia Select",
     category: "storage",
     price: 36000,
     styles: ["natural", "nordic"],
@@ -257,7 +257,7 @@ export const furnitureSkus: FurnitureSku[] = [
   {
     id: "sd-calm-01",
     name: "Calm Side Table",
-    brand: "KaguFit Select",
+    brand: "Harmonia Select",
     category: "side_table",
     price: 16000,
     styles: ["natural", "nordic", "japandi"],
@@ -283,7 +283,7 @@ export const furnitureSkus: FurnitureSku[] = [
   {
     id: "wa-line-01",
     name: "Neutral Line Art",
-    brand: "KaguFit Select",
+    brand: "Harmonia Select",
     category: "wall_art",
     price: 12000,
     styles: ["natural", "japandi", "nordic"],

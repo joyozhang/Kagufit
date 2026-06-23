@@ -5,6 +5,9 @@ import { CoordinationPlan, DraftState } from "./types";
 const draftKey = "kagufit:draft";
 const plansKey = "kagufit:plans";
 const savedKey = "kagufit:saved";
+const resultStateKey = "kagufit:result-state";
+export const initialResultImageUrl = "/templates/hotel_relax_curved_sofa_001.png";
+export const regeneratedResultImageUrl = "/generated-results/regenerated-001.png";
 
 const defaultDraft: DraftState = {
   preservedCategories: [],
@@ -61,6 +64,91 @@ export function savePlan(plan: CoordinationPlan) {
   const saved = readSavedPlans();
   const next = [plan, ...saved.filter((item) => item.id !== plan.id)];
   safeSetJson(savedKey, next, next.map(stripLargePhoto));
+}
+
+export type ResultState = {
+  selectedAlternatives: Record<string, string>;
+  resultImageUrl?: string;
+  resultImages?: ResultImage[];
+  regeneratedAt?: string;
+  pendingRegeneration?: boolean;
+};
+
+export type ResultImage = {
+  id: string;
+  url: string;
+  label: string;
+  generatedAt?: string;
+};
+
+const defaultResultState: ResultState = {
+  selectedAlternatives: {},
+  resultImageUrl: initialResultImageUrl,
+  resultImages: [
+    {
+      id: "initial-result",
+      url: initialResultImageUrl,
+      label: "最初の提案",
+    },
+  ],
+};
+
+export function readResultState(): ResultState {
+  return readJson<ResultState>(resultStateKey, defaultResultState);
+}
+
+export function writeResultState(patch: Partial<ResultState>) {
+  const next = { ...readResultState(), ...patch };
+  safeSetJson(resultStateKey, next, defaultResultState);
+  return next;
+}
+
+export function getResultImageHistory(state = readResultState()): ResultImage[] {
+  if (state.resultImages?.length) return state.resultImages;
+
+  if (state.resultImageUrl && state.resultImageUrl !== initialResultImageUrl) {
+    return [
+      {
+        id: `current-${state.regeneratedAt ?? "result"}`,
+        url: state.resultImageUrl,
+        label: "再生成案",
+        generatedAt: state.regeneratedAt,
+      },
+      defaultResultState.resultImages![0],
+    ];
+  }
+
+  return defaultResultState.resultImages!;
+}
+
+export function addGeneratedResult(imageUrl: string, generatedAt = new Date().toISOString()) {
+  const current = readResultState();
+  const resultImages = [
+    {
+      id: `generated-${Date.now()}`,
+      url: `${imageUrl}?generated=${Date.now()}`,
+      label: "新しい提案",
+      generatedAt,
+    },
+    ...getResultImageHistory(current),
+  ];
+
+  return writeResultState({
+    pendingRegeneration: false,
+    regeneratedAt: generatedAt,
+    resultImageUrl: resultImages[0].url,
+    resultImages,
+  });
+}
+
+export function selectFurnitureAlternative(furnitureId: string, imageUrl: string) {
+  const current = readResultState();
+  return writeResultState({
+    selectedAlternatives: {
+      ...current.selectedAlternatives,
+      [furnitureId]: imageUrl,
+    },
+  });
 }
 
 function readJson<T>(key: string, fallback: T): T {

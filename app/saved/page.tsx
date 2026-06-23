@@ -19,7 +19,7 @@ export default function SavedPage() {
         <StepHeader
           eyebrow="My Plans"
           title="保存したコーディネート"
-          description="気に入った提案を後から比較できます。MVPではブラウザのlocalStorageに保存しています。"
+          description="気に入った提案を後から見返し、空間づくりの方向性を少しずつ整えられます。"
         />
         {plans.length ? (
           <div className="mt-10 grid gap-6 lg:grid-cols-3">
