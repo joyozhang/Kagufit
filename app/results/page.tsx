@@ -228,15 +228,25 @@ export default function ResultsPage() {
             ))}
           </section>
 
-          <aside className="rounded-[32px] border border-line bg-white p-6 shadow-sm xl:sticky xl:top-6 xl:self-start">
-            <div className="flex items-center gap-3">
-              <div className="grid h-10 w-10 place-items-center rounded-full bg-ink text-white">
+          <aside className="max-h-[calc(100vh-48px)] overflow-y-auto overscroll-contain rounded-[32px] border border-line bg-white p-6 shadow-sm xl:sticky xl:top-6 xl:self-start">
+            <div className="sticky top-0 z-20 -mx-6 -mt-6 flex items-center gap-3 border-b border-line bg-white/95 px-6 py-5 backdrop-blur">
+              <div className="grid h-10 w-10 shrink-0 place-items-center rounded-full bg-ink text-white">
                 <MousePointer2 size={18} />
               </div>
-              <div>
+              <div className="min-w-0">
                 <p className="text-xs font-semibold uppercase tracking-[0.16em] text-clay">Selected Item</p>
                 <h2 className="text-2xl font-semibold text-ink">{selectedFurniture?.name_ja ?? "家具を選択"}</h2>
               </div>
+              <button
+                type="button"
+                data-testid="regenerate-with-selected-furniture"
+                disabled={!Object.keys(selectedAlternatives).length}
+                onClick={regenerateWithSelectedFurniture}
+                className="focus-ring ml-auto inline-flex min-h-10 shrink-0 items-center justify-center gap-2 rounded-full bg-ink px-4 text-xs font-semibold text-white transition hover:bg-neutral-700 disabled:cursor-not-allowed disabled:opacity-45"
+              >
+                <RefreshCw size={15} />
+                選択した家具で再生成
+              </button>
             </div>
 
             {selectedFurniture ? (
@@ -293,6 +303,7 @@ export default function ResultsPage() {
                 ) : null}
 
                 <ActionButton
+                  className="hidden"
                   data-testid="regenerate-with-selected-furniture"
                   disabled={!Object.keys(selectedAlternatives).length}
                   onClick={regenerateWithSelectedFurniture}

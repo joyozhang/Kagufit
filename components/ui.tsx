@@ -53,6 +53,7 @@ export function ButtonLink({
 
 export function ActionButton({
   children,
+  className,
   onClick,
   variant = "primary",
   disabled,
@@ -64,7 +65,7 @@ export function ActionButton({
   variant?: "primary" | "secondary" | "ghost";
   disabled?: boolean;
   type?: "button" | "submit";
-} & Omit<ButtonHTMLAttributes<HTMLButtonElement>, "className">) {
+} & ButtonHTMLAttributes<HTMLButtonElement>) {
   return (
     <button
       type={type}
@@ -76,6 +77,7 @@ export function ActionButton({
         variant === "primary" && "bg-ink text-white hover:bg-neutral-700",
         variant === "secondary" && "border border-line bg-white text-ink hover:border-neutral-300",
         variant === "ghost" && "text-neutral-600 hover:bg-white",
+        className,
       )}
     >
       {children}

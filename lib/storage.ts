@@ -6,6 +6,7 @@ const draftKey = "kagufit:draft";
 const plansKey = "kagufit:plans";
 const savedKey = "kagufit:saved";
 const resultStateKey = "kagufit:result-state";
+const sessionResetKey = "harmonia:session-state-reset";
 export const initialResultImageUrl = "/templates/hotel_relax_curved_sofa_001.png";
 export const regeneratedResultImageUrl = "/generated-results/regenerated-001.png";
 
@@ -14,6 +15,7 @@ const defaultDraft: DraftState = {
 };
 
 export function readDraft(): DraftState {
+  ensureTransientSessionStateReset();
   return readJson<DraftState>(draftKey, defaultDraft);
 }
 
@@ -27,6 +29,21 @@ export function resetDraft() {
   window.localStorage.setItem(draftKey, JSON.stringify(defaultDraft));
 }
 
+export function clearTransientSessionState() {
+  if (typeof window === "undefined") return;
+  window.localStorage.removeItem(draftKey);
+  window.localStorage.removeItem(plansKey);
+  window.localStorage.removeItem(resultStateKey);
+}
+
+export function ensureTransientSessionStateReset() {
+  if (typeof window === "undefined") return;
+  if (window.sessionStorage.getItem(sessionResetKey)) return;
+
+  clearTransientSessionState();
+  window.sessionStorage.setItem(sessionResetKey, "done");
+}
+
 export function compactDraftPhoto() {
   const draft = readDraft();
   if (draft.uploadedPhoto && draft.uploadedPhoto.length > 300000) {
@@ -38,6 +55,7 @@ export function compactDraftPhoto() {
 }
 
 export function readPlans(): CoordinationPlan[] {
+  ensureTransientSessionStateReset();
   return readJson<CoordinationPlan[]>(plansKey, []);
 }
 
@@ -94,6 +112,7 @@ const defaultResultState: ResultState = {
 };
 
 export function readResultState(): ResultState {
+  ensureTransientSessionStateReset();
   return readJson<ResultState>(resultStateKey, defaultResultState);
 }
 

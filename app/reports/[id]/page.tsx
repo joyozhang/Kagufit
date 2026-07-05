@@ -1,6 +1,6 @@
 "use client";
 
-import { ArrowLeft, Download } from "lucide-react";
+import { ArrowLeft, Printer } from "lucide-react";
 import Link from "next/link";
 import { useParams } from "next/navigation";
 import { useEffect, useMemo, useState } from "react";
@@ -9,49 +9,44 @@ import { getResultImageHistory, type ResultImage } from "@/lib/storage";
 
 const reportItems = [
   {
+    name: "アートパネル",
+    image: "/report-assets/art-panel.png",
+    reason: "ベージュの抽象アートで、壁面に奥行きとホテルライクな上質感を加えます。",
+  },
+  {
     name: "ソファ",
     image: "/report-assets/sofa.png",
-    reason: "ベージュのファブリックで柔らかく上品な印象に。座り心地も良く、くつろぎの主役となるアイテムです。",
+    reason: "やわらかなベージュのファブリックで、リビング全体を落ち着いた印象に整えます。",
   },
   {
     name: "ラグ",
     image: "/report-assets/rug.png",
-    reason: "ベージュのトーンで床と調和させ、空間全体をふんわりとまとめます。",
+    reason: "床色になじむニュアンスカラーで、空間にまとまりとやさしい質感を作ります。",
   },
   {
     name: "ローテーブル",
     image: "/report-assets/low-table.png",
-    reason: "丸みのあるデザインで安全性が高く、やさしい印象をプラスします。",
+    reason: "丸みのある木製テーブルで、くつろぎやすく柔らかな中心を作ります。",
   },
   {
     name: "ダイニングセット",
     image: "/report-assets/dining-set.png",
-    reason: "丸型テーブルで圧迫感を抑え、会話が弾むくつろぎやすい雰囲気に。",
+    reason: "丸型テーブルで圧迫感を抑え、会話が自然に生まれる食卓にします。",
   },
   {
     name: "サイドボード",
     image: "/report-assets/sideboard.png",
-    reason: "木目の温かみが空間に落ち着きを与え、収納も確保できる一台。",
-  },
-  {
-    name: "アートパネル",
-    image: "/report-assets/art-panel.png",
-    reason: "ベージュの抽象アートで空間に奥行きと上質感をプラスします。",
-  },
-  {
-    name: "照明",
-    image: "/report-assets/lighting.png",
-    reason: "間接照明と合わせて、空間に陰影をつけ、ホテルライクな雰囲気を演出します。",
+    reason: "低めの木製収納で壁面をすっきり見せ、アートや照明が映える余白を残します。",
   },
   {
     name: "観葉植物",
     image: "/report-assets/plant.png",
-    reason: "グリーンを取り入れて空間に自然な彩りとリラックス感をプラス。",
+    reason: "グリーンを取り入れて、自然な彩りとリラックス感をプラスします。",
   },
   {
     name: "カーテン",
     image: "/report-assets/curtain.png",
-    reason: "シアーとドレープの組み合わせで、光を柔らかく取り込みます。",
+    reason: "ドレープとシアーを組み合わせ、光をやわらかく取り込みます。",
   },
 ];
 
@@ -129,7 +124,7 @@ function drawContainedImage(
 async function downloadReportImage(result: ResultImage) {
   const canvas = document.createElement("canvas");
   canvas.width = 1600;
-  canvas.height = 2900;
+  canvas.height = 2650;
   const context = canvas.getContext("2d");
   if (!context) return;
 
@@ -164,7 +159,7 @@ async function downloadReportImage(result: ResultImage) {
   );
   nextY = drawWrappedText(
     context,
-    "丸みのある家具を中心に選び、圧迫感を抑えながら、やさしく包み込まれるような印象を重視しています。",
+    "丸みのある家具とやわらかなファブリックを中心に選び、圧迫感を抑えながら、自然にリラックスできる印象を重視しています。",
     70,
     nextY + 8,
     1380,
@@ -175,24 +170,24 @@ async function downloadReportImage(result: ResultImage) {
   context.fillText("アイテムごとの選定理由", 70, nextY + 70);
 
   const cardY = nextY + 110;
-  const cardWidth = 455;
-  const cardHeight = 305;
-  const gap = 35;
+  const cardWidth = 700;
+  const cardHeight = 280;
+  const gap = 30;
   for (const [index, item] of reportItems.entries()) {
-    const column = index % 3;
-    const row = Math.floor(index / 3);
+    const column = index % 2;
+    const row = Math.floor(index / 2);
     const x = 70 + column * (cardWidth + gap);
     const y = cardY + row * (cardHeight + gap);
     drawRoundRect(context, x, y, cardWidth, cardHeight, 22);
     context.fillStyle = "#ffffff";
     context.fill();
     const image = await loadImage(item.image);
-    drawContainedImage(context, image, x + 22, y + 24, 150, 120);
+    drawContainedImage(context, image, x + 22, y + 24, 210, 170);
     context.fillStyle = "#2c2621";
-    context.font = "700 24px sans-serif";
-    context.fillText(item.name, x + 195, y + 58);
-    context.font = "400 19px sans-serif";
-    drawWrappedText(context, item.reason, x + 195, y + 98, cardWidth - 220, 30);
+    context.font = "700 25px sans-serif";
+    context.fillText(item.name, x + 260, y + 64);
+    context.font = "400 20px sans-serif";
+    drawWrappedText(context, item.reason, x + 260, y + 105, cardWidth - 295, 31);
   }
 
   const link = document.createElement("a");
@@ -235,13 +230,13 @@ export default function CoordinateReportPage() {
             <ArrowLeft size={16} />
             Results に戻る
           </Link>
-          <ActionButton onClick={() => downloadReportImage(result)} data-testid="download-coordinate-report">
-            <Download size={16} />
-            画像をダウンロード
+          <ActionButton onClick={() => window.print()} data-testid="print-coordinate-report">
+            <Printer size={16} />
+            <span className="text-sm">提案を印刷</span>
           </ActionButton>
         </div>
 
-        <article className="rounded-[32px] border border-line bg-[#fbfaf7] p-6 shadow-soft sm:p-8">
+        <article className="report-print-area rounded-[32px] border border-line bg-[#fbfaf7] p-6 shadow-soft sm:p-8">
           <div className="flex flex-wrap items-start justify-between gap-5">
             <div>
               <p className="mb-3 text-sm font-semibold uppercase tracking-[0.18em] text-clay">Coordinate Report</p>
@@ -253,8 +248,8 @@ export default function CoordinateReportPage() {
               </div>
             </div>
             <div className="text-right text-sm leading-6 text-neutral-500">
-              <p>提案日：2026.06.23</p>
-              <p>レポートID：HMA-20260623</p>
+              <p>提案日：2026.07.04</p>
+              <p>レポートID：HMA-20260704</p>
             </div>
           </div>
 
@@ -270,20 +265,20 @@ export default function CoordinateReportPage() {
                   ホテルライクな上質感をベースに、落ち着いたベージュトーンとやわらかな木目を組み合わせ、くつろぎやすいリビング空間に仕上げました。
                 </p>
                 <p>
-                  丸みのある家具を中心に選び、圧迫感を抑えながら、やさしく包み込まれるような印象を重視しています。
+                  丸みのある家具とやわらかなファブリックを中心に選び、圧迫感を抑えながら、自然にリラックスできる印象を重視しています。
                 </p>
                 <p>
-                  間接照明のやわらかな光で、リラックスできる上質な時間を演出します。
+                  アート、グリーン、カーテンで生活感を整え、日常の動線を保ちながら上質な雰囲気を加えています。
                 </p>
               </div>
             </section>
 
             <section className="rounded-[24px] border border-line bg-white p-5">
               <h2 className="text-xl font-semibold text-ink">使用アイテム一覧</h2>
-              <div className="mt-4 grid grid-cols-2 gap-3 sm:grid-cols-3">
+              <div className="mt-4 grid grid-cols-2 gap-3 sm:grid-cols-4">
                 {reportItems.map((item) => (
                   <div key={item.name} className="rounded-[18px] bg-warm p-3 text-center">
-                    <img src={item.image} alt={item.name} className="aspect-square w-full rounded-[14px] object-cover" />
+                    <img src={item.image} alt={item.name} className="aspect-square w-full rounded-[14px] object-contain" />
                     <p className="mt-2 text-xs font-semibold text-ink">{item.name}</p>
                   </div>
                 ))}
@@ -293,10 +288,10 @@ export default function CoordinateReportPage() {
 
           <section className="mt-8">
             <h2 className="text-2xl font-semibold text-ink">アイテムごとの選定理由</h2>
-            <div className="mt-5 grid gap-4 md:grid-cols-2 xl:grid-cols-3">
+            <div className="mt-5 grid gap-4 md:grid-cols-2 xl:grid-cols-4">
               {reportItems.map((item) => (
                 <article key={item.name} className="rounded-[24px] border border-line bg-white p-4">
-                  <img src={item.image} alt={item.name} className="aspect-[4/3] w-full rounded-[18px] object-cover" />
+                  <img src={item.image} alt={item.name} className="aspect-[4/3] w-full rounded-[18px] object-contain" />
                   <h3 className="mt-4 text-lg font-semibold text-ink">{item.name}</h3>
                   <p className="mt-2 text-sm leading-6 text-neutral-600">{item.reason}</p>
                 </article>

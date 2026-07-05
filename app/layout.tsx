@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import "./globals.css";
+import { SessionStateReset } from "@/components/session-state-reset";
 
 export const metadata: Metadata = {
   title: "Harmonia AI",
@@ -13,7 +14,10 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="ja">
-      <body>{children}</body>
+      <body>
+        <SessionStateReset />
+        {children}
+      </body>
     </html>
   );
 }
